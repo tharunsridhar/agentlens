@@ -1,6 +1,6 @@
 # What testing found and what changed
 
-Each row was measured, fixed and measured again on the same Windows 11 laptop on 2026-12-01.
+Each row was measured, fixed and measured again on 2026-12-01, on a Windows 11 laptop unless the row says otherwise.
 
 | Problem found | Before | After | Fix |
 |---|---|---|---|
@@ -18,6 +18,7 @@ Each row was measured, fixed and measured again on the same Windows 11 laptop on
 | Smoke test counted failed model calls as missing token counts | 2 of 7 on a rate limited run | only answered calls counted | filter on call status |
 | Smoke test did not say why it failed | `0 of 5` | names the rate limit and which one | short error with advice |
 | Provider account id copied into the smoke report | present in error text | removed | scrubbed before writing and printing |
+| Linux: traces lost without any error when the database file was deleted while the writer had it open | 1 test failed on both Linux jobs | all 5 CI jobs pass | writer reopens when the file at the path changes |
 
 Smaller fixes:
 
@@ -31,4 +32,3 @@ Smaller fixes:
 
 - Mobile Lighthouse performance on the experiment page is 84, mostly script time on a throttled CPU
 - A real model has been run on 5 cases only, and the judge is not calibrated against human labels
-- The GitHub Actions workflows were checked for valid YAML and their commands run locally, not on GitHub

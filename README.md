@@ -151,7 +151,12 @@ Copy [examples/ci/agent-eval.yml](examples/ci/agent-eval.yml) into `.github/work
 | 2 | usage or configuration error |
 | 3 | runtime error |
 
-A saved run of the gate failing on the degraded agent: [docs/ci-gate-demo.txt](docs/ci-gate-demo.txt)
+The gate running on GitHub Actions:
+
+- [Passes on the improved agent](https://github.com/tharunsridhar/agentlens/actions/runs/46670098165)
+- [Fails on the degraded agent](https://github.com/tharunsridhar/agentlens/actions/runs/46670301364), with exit code 1
+
+The same commands with their full output, run locally: [docs/ci-gate-demo.txt](docs/ci-gate-demo.txt).
 
 ## Screenshots
 

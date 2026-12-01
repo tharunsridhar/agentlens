@@ -1,4 +1,4 @@
-Saved output of the CI gate from examples/ci/agent-eval.yml, run locally on 2026-12-01 (not on GitHub Actions).
+Output of the CI gate commands from examples/ci/agent-eval.yml, run locally on 2026-12-01. The README links the same gate on GitHub Actions.
 
 ==================================================================
 candidate = app_improved
