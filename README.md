@@ -4,7 +4,13 @@ Trace every step a LangGraph agent takes, score it against a dataset, and fail C
 
 [![CI](https://github.com/tharunsridhar/agentlens/actions/workflows/ci.yml/badge.svg)](https://github.com/tharunsridhar/agentlens/actions/workflows/ci.yml) ![python](https://img.shields.io/badge/python-3.11%2B-blue) ![license](https://img.shields.io/badge/license-MIT-green)
 
-[Watch the 70 second demo](docs/demo/agentlens-demo.mp4) (captions, no sound)
+## Demo
+
+70 seconds, captions, no sound.
+
+https://github.com/user-attachments/assets/be13c691-daa6-4aac-b43c-91a9221ab0b8
+
+Download: [agentlens-demo.mp4](docs/demo/agentlens-demo.mp4)
 
 ![A failed run with the reason and the trace](docs/img/run.png)
 
