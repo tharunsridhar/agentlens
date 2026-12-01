@@ -15,6 +15,7 @@ from typing import Any
 
 import pytest
 
+from agentlens import writer as writer_module
 from agentlens.db import SpanRow, span_to_row
 from agentlens.handler import AgentLensHandler
 from agentlens.models import Run, Span, SpanKind
@@ -181,6 +182,31 @@ def test_recovers_when_the_database_file_is_removed(
     assert writer.flush()
 
     assert [s.name for s in stored(db_file).spans()] == ["span-2"]
+    writer.close()
+
+
+def test_reopens_when_the_file_at_the_path_changed(
+    db_file: Path, stored: Callable[[Path], Stored], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Windows cannot delete an open file, so the change is simulated to cover every system.
+    opened: list[Path] = []
+    real = writer_module.make_engine
+
+    def counting(path: Path) -> object:
+        opened.append(path)
+        return real(path)
+
+    monkeypatch.setattr(writer_module, "make_engine", counting)
+    identities = iter([(1, 1), (1, 2), (1, 2)])
+    monkeypatch.setattr(writer_module, "_file_identity", lambda _: next(identities, (1, 2)))
+    writer = SqliteWriter(db_file)
+    writer.write(make_span(1))
+    assert writer.flush()
+    writer.write(make_span(2))
+    assert writer.flush()
+
+    assert len(opened) == 2
+    assert {s.name for s in stored(db_file).spans()} == {"span-1", "span-2"}
     writer.close()
 
 

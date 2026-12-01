@@ -1,0 +1,49 @@
+# Copy to .github/workflows/ to block pull requests that make your agent worse.
+#
+# Both versions run in the same job, so no database has to be stored between runs. This
+# example compares two graphs from the sample agent. In your project, check out the base
+# branch into another folder and run its agent as the baseline.
+name: Agent eval gate
+
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      candidate:
+        description: "Graph attribute to test"
+        default: app_improved
+
+permissions:
+  contents: read
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    env:
+      AGENTLENS_DB: eval.db
+      CANDIDATE: ${{ inputs.candidate || 'app_improved' }}
+      AGENT: examples/support_agent/graph.py
+      DATASET: examples/support_agent/dataset.jsonl
+      EVALUATORS: examples/support_agent/evaluators.py
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e .
+      - name: Run baseline
+        run: agentlens run --agent "$AGENT:app" --dataset "$DATASET" --evaluators "$EVALUATORS" --name baseline
+      - name: Run candidate
+        run: agentlens run --agent "$AGENT:$CANDIDATE" --dataset "$DATASET" --evaluators "$EVALUATORS" --name candidate
+      - name: Gate
+        # Latency is left out of the gate because shared CI runners are noisy.
+        run: >
+          agentlens compare --baseline baseline --candidate candidate
+          --gate Contains,ExactMatch,ToolCalled,ToolArgsMatch,TrajectoryMatch,StepBudget
+      - name: Keep the traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agentlens-db
+          path: eval.db

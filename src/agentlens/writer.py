@@ -119,6 +119,15 @@ def _span_values(span: Span) -> dict[str, Any]:
     }
 
 
+def _file_identity(path: Path) -> tuple[int, int] | None:
+    """Which file is at ``path`` right now, or None when there is none."""
+    try:
+        info = os.stat(path)
+    except OSError:
+        return None
+    return info.st_dev, info.st_ino
+
+
 class SqliteWriter:
     """Writes records to SQLite from a background thread.
 
@@ -163,6 +172,7 @@ class SqliteWriter:
         self._stop = threading.Event()
         self._engine: Engine | None = None
         self._connection: Connection | None = None
+        self._identity: tuple[int, int] | None = None
         self._thread = threading.Thread(target=self._work, name="agentlens-writer", daemon=True)
         self._thread.start()
         _LIVE.add(self)
@@ -328,10 +338,16 @@ class SqliteWriter:
                 return
 
     def _write_batch(self, batch: list[Record]) -> None:
+        # Linux and macOS allow an open file to be deleted or replaced. Writes would then go
+        # to the old file without any error, so reopen when the file at the path changed.
+        if self._connection is not None and _file_identity(self.path) != self._identity:
+            self._release()
+            self._engine = None
         if self._engine is None:
             self._engine = make_engine(self.path)
         if self._connection is None:
             self._connection = self._engine.connect()
+            self._identity = _file_identity(self.path)
         spans = [item for item in batch if isinstance(item, Span)]
         runs = [item for item in batch if isinstance(item, AdhocRun)]
         span_values = [_span_values(span) for span in spans]
