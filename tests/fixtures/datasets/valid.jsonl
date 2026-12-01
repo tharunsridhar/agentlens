@@ -1,0 +1,4 @@
+{"id": "c1", "input": {"question": "How do I reset my password?"}, "expected": {"contains": ["reset"], "tools": ["search_kb"]}, "tags": ["account", "easy"]}
+{"id": "c2", "input": {"question": "Where is order A-1?"}, "expected": {"tool_calls": [{"name": "get_order_status", "args": {"order_id": "A-1"}}], "trajectory": ["get_order_status"]}, "tags": ["order"]}
+
+{"id": "c3", "input": "plain text input"}

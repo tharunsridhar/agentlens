@@ -1,0 +1,100 @@
+{
+  "mutation": {
+    "per_evaluator": {
+      "Contains": {
+        "caught": 57,
+        "total": 57
+      },
+      "ExactMatch": {
+        "caught": 1,
+        "total": 1
+      },
+      "JsonSchemaValid": {
+        "caught": 120,
+        "total": 120
+      },
+      "MaxCost": {
+        "caught": 30,
+        "total": 30
+      },
+      "MaxLatency": {
+        "caught": 30,
+        "total": 30
+      },
+      "Regex": {
+        "caught": 30,
+        "total": 30
+      },
+      "StepBudget": {
+        "caught": 30,
+        "total": 30
+      },
+      "ToolArgsMatch": {
+        "caught": 31,
+        "total": 31
+      },
+      "ToolCalled": {
+        "caught": 31,
+        "total": 31
+      },
+      "TrajectoryMatch": {
+        "caught": 62,
+        "total": 62
+      }
+    },
+    "caught": 422,
+    "total": 422,
+    "catch_rate": 1.0,
+    "false_alarms": 0,
+    "clean_checks": 298,
+    "false_alarm_rate": 0.0,
+    "missed": []
+  },
+  "reliability": {
+    "repeats": 20,
+    "cases": 30,
+    "trials": 3,
+    "variants": {
+      "A/A (no change)": {
+        "true_delta": 0.0,
+        "mean_measured_delta": 0.0033,
+        "flagged_rate": 0.0,
+        "improved_rate": 0.05
+      },
+      "small degradation": {
+        "true_delta": -0.1,
+        "mean_measured_delta": -0.0992,
+        "flagged_rate": 1.0,
+        "improved_rate": 0.0
+      },
+      "big degradation": {
+        "true_delta": -0.5,
+        "mean_measured_delta": -0.5019,
+        "flagged_rate": 1.0,
+        "improved_rate": 0.0
+      },
+      "improvement": {
+        "true_delta": 0.1,
+        "mean_measured_delta": 0.1024,
+        "flagged_rate": 0.0,
+        "improved_rate": 1.0
+      }
+    },
+    "cost_only": {
+      "quality_delta": 0.0,
+      "flagged": false,
+      "baseline_cost": 0.00012000000000000004,
+      "candidate_cost": 1.2e-05
+    },
+    "ci_coverage": {
+      "no difference": 0.941,
+      "difference of -0.10": 0.933
+    },
+    "eval_runtime": {
+      "runs": 90,
+      "seconds": 1.35,
+      "runs_per_second": 66.7
+    },
+    "seconds": 57.8
+  }
+}

@@ -1,0 +1,106 @@
+Saved output of the CI gate from examples/ci/agent-eval.yml, run locally on 2026-12-01 (not on GitHub Actions).
+
+==================================================================
+candidate = app_improved
+$ agentlens compare --baseline baseline --candidate candidate --gate Contains,ExactMatch,ToolCalled,ToolArgsMatch,TrajectoryMatch,StepBudget
+
+Warning: low sample size, CI not reliable: ExactMatch (1 cases)
+                        candidate vs baseline (30 common cases)                         
++--------------------------------------------------------------------------------------+
+| Evaluator        | Baseline | Candidate |  Delta |           95% CI | Result         |
+|------------------+----------+-----------+--------+------------------+----------------|
+| Contains         |    0.862 |     1.000 | +0.138 | [+0.034, +0.276] | improved       |
+| ExactMatch       |    1.000 |     1.000 | +0.000 | [+0.000, +0.000] | ok             |
+| ToolCalled       |    0.862 |     1.000 | +0.138 | [+0.034, +0.276] | improved       |
+| ToolArgsMatch    |    0.862 |     1.000 | +0.138 | [+0.034, +0.276] | improved       |
+| TrajectoryMatch  |    0.867 |     1.000 | +0.133 | [+0.033, +0.267] | improved       |
+| StepBudget       |    1.000 |     1.000 | +0.000 | [+0.000, +0.000] | ok             |
+| MaxLatency       |    1.000 |     1.000 | +0.000 | [+0.000, +0.000] | ok (not gated) |
+| MaxCost          |    1.000 |     1.000 | +0.000 | [+0.000, +0.000] | ok (not gated) |
+| AnswersSomething |    1.000 |     1.000 | +0.000 | [+0.000, +0.000] | ok (not gated) |
++--------------------------------------------------------------------------------------+
+Improved cases (4):
+  charge-02: Contains 0.00 -> 1.00, ToolArgsMatch 0.00 -> 1.00, ToolCalled 0.00 -> 1.00, TrajectoryMatch 0.00 -> 1.00
+    /runs/0c080c21-2f84-4f8b-a97a-ec827c28a5e7
+  crash-02: Contains 0.00 -> 1.00, ToolArgsMatch 0.00 -> 1.00, ToolCalled 0.00 -> 1.00, TrajectoryMatch 0.00 -> 1.00
+    /runs/4af2f507-e6d5-4c21-8e07-b0dff1cafaab
+  pw-reset-03: Contains 0.00 -> 1.00, ToolArgsMatch 0.00 -> 1.00, ToolCalled 0.00 -> 1.00, TrajectoryMatch 0.00 -> 1.00
+    /runs/f55127de-2ac7-4c1f-bb23-4aa9ea7ced93
+  refund-03: Contains 0.00 -> 1.00, ToolArgsMatch 0.00 -> 1.00, ToolCalled 0.00 -> 1.00, TrajectoryMatch 0.00 -> 1.00
+    /runs/53713372-2618-4797-b5d0-7bc8a179ac77
+Cost: $0.005941 -> $0.006602. Latency p95: 29 ms -> 46 ms.
+Gate passed.
+exit code: 0
+
+==================================================================
+candidate = app_degraded
+$ agentlens compare --baseline baseline --candidate candidate --gate Contains,ExactMatch,ToolCalled,ToolArgsMatch,TrajectoryMatch,StepBudget
+
+Warning: low sample size, CI not reliable: ExactMatch (1 cases)
+                        candidate vs baseline (30 common cases)                         
++--------------------------------------------------------------------------------------+
+| Evaluator        | Baseline | Candidate |  Delta |           95% CI | Result         |
+|------------------+----------+-----------+--------+------------------+----------------|
+| Contains         |    0.862 |     0.276 | -0.586 | [-0.707, -0.448] | REGRESSED      |
+| ExactMatch       |    1.000 |     1.000 | +0.000 | [+0.000, +0.000] | ok             |
+| ToolCalled       |    0.862 |     0.655 | -0.207 | [-0.345, -0.069] | REGRESSED      |
+| ToolArgsMatch    |    0.862 |     0.655 | -0.207 | [-0.345, -0.069] | REGRESSED      |
+| TrajectoryMatch  |    0.867 |     0.667 | -0.200 | [-0.367, -0.067] | REGRESSED      |
+| StepBudget       |    1.000 |     1.000 | +0.000 | [+0.000, +0.000] | ok             |
+| MaxLatency       |    1.000 |     1.000 | +0.000 | [+0.000, +0.000] | ok (not gated) |
+| MaxCost          |    1.000 |     1.000 | +0.000 | [+0.000, +0.000] | ok (not gated) |
+| AnswersSomething |    1.000 |     1.000 | +0.000 | [+0.000, +0.000] | ok (not gated) |
++--------------------------------------------------------------------------------------+
+Regressed cases (24):
+  delete-01: Contains 1.00 -> 0.00
+    /runs/ae371287-da75-43bd-ad0a-0ad9c76e3320
+  order-01: Contains 1.00 -> 0.00, ToolArgsMatch 1.00 -> 0.00, ToolCalled 1.00 -> 0.00, TrajectoryMatch 1.00 -> 0.00
+    /runs/2cbc4587-0dd2-490c-b035-5a86623c0ba3
+  order-02: Contains 1.00 -> 0.00, ToolArgsMatch 1.00 -> 0.00, ToolCalled 1.00 -> 0.00, TrajectoryMatch 1.00 -> 0.00
+    /runs/3affb9ee-4443-4f2a-af7a-370a4a978da5
+  order-03: Contains 1.00 -> 0.00, ToolArgsMatch 1.00 -> 0.00, ToolCalled 1.00 -> 0.00, TrajectoryMatch 1.00 -> 0.00
+    /runs/3b40b696-df2d-454a-b7de-c96eccb25b37
+  order-04: Contains 1.00 -> 0.00, ToolArgsMatch 1.00 -> 0.00, ToolCalled 1.00 -> 0.00, TrajectoryMatch 1.00 -> 0.00
+    /runs/dc882bea-b672-4d32-a037-b39ea1f8c91c
+  order-05: Contains 1.00 -> 0.00, ToolArgsMatch 1.00 -> 0.00, ToolCalled 1.00 -> 0.00, TrajectoryMatch 1.00 -> 0.00
+    /runs/0175e035-625a-49da-b13b-b339f53b62f8
+  order-06: Contains 1.00 -> 0.00, ToolArgsMatch 1.00 -> 0.00, ToolCalled 1.00 -> 0.00, TrajectoryMatch 1.00 -> 0.00
+    /runs/1354adb2-3087-4cb7-851a-dbfa67e92546
+  pw-reset-01: Contains 1.00 -> 0.00
+    /runs/706192d9-5875-4a25-9c7b-cbe40a477925
+  sub-02: Contains 1.00 -> 0.00
+    /runs/f7bc91a3-aaa7-40b6-b916-95cf15720893
+  urgent-01: Contains 1.00 -> 0.00
+    /runs/5839ffd9-3a0e-403d-9d5c-b80d837d43b1
+  charge-01: Contains 1.00 -> 0.50
+    /runs/c1862f27-8d30-4015-8455-5f4b099bc020
+  crash-01: Contains 1.00 -> 0.50
+    /runs/74d68c0b-f03c-46a5-aa1d-e200f112a2f4
+  delete-02: Contains 1.00 -> 0.50
+    /runs/030d1116-607a-48d6-8f36-73e7749ed3ad
+  email-01: Contains 1.00 -> 0.50
+    /runs/e06b5b45-8678-4dca-97ed-1fa93441af7d
+  email-02: Contains 1.00 -> 0.50
+    /runs/c86cdf0f-5a3a-443a-ae49-4fd2c092c61d
+  invoice-01: Contains 1.00 -> 0.50
+    /runs/1602192c-78ba-4fa2-b3ff-fe07b445e3a8
+  invoice-02: Contains 1.00 -> 0.50
+    /runs/92d2bdd7-c4a4-4c95-abaf-21f7b87a345b
+  pw-reset-02: Contains 1.00 -> 0.50
+    /runs/5eda449e-55e6-4475-a46e-88b94342ecd6
+  refund-01: Contains 1.00 -> 0.50
+    /runs/72d8d65b-987c-4797-9693-a1c46cc88215
+  refund-02: Contains 1.00 -> 0.50
+    /runs/f0e3ef75-0d5b-4b70-ab53-961517b015f0
+  ship-01: Contains 1.00 -> 0.50
+    /runs/66d4e636-216a-4e2e-9ef7-565535481bc6
+  sub-01: Contains 1.00 -> 0.50
+    /runs/53a2af14-80d2-4ab4-bfae-8ccea6423684
+  sync-01: Contains 1.00 -> 0.50
+    /runs/4f98c9cd-76c9-4dfc-b59d-32bf46af27d8
+  urgent-02: Contains 1.00 -> 0.50
+    /runs/147a9f09-db3a-4316-b92c-f8d6b9f28379
+Cost: $0.005941 -> $0.005527. Latency p95: 36 ms -> 35 ms.
+Gate FAILED: Contains regressed: mean delta -0.586 over 29 cases; ToolCalled regressed: mean delta -0.207 over 29 cases; ToolArgsMatch regressed: mean delta -0.207 over 29 cases; TrajectoryMatch regressed: mean delta -0.200 over 30 cases
+Open the run links with 'agentlens serve' at http://localhost:8000
+exit code: 1

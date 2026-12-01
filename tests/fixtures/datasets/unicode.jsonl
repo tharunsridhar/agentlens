@@ -1,0 +1,1 @@
+{"id": "uni-1", "input": {"q": "Café ☕ 你好 🚀"}, "expected": {"contains": ["naïve"]}, "tags": ["émoji"]}
