@@ -8,9 +8,9 @@ Trace every step a LangGraph agent takes, score it against a dataset, and fail C
 
 70 seconds, captions, no sound.
 
-https://github.com/user-attachments/assets/be13c691-daa6-4aac-b43c-91a9221ab0b8
+**[Watch the demo video](https://github.com/tharunsridhar/agentlens/blob/main/docs/demo/agentlens-demo.mp4)** (plays in the browser on GitHub)
 
-Download: [agentlens-demo.mp4](docs/demo/agentlens-demo.mp4)
+Direct file: [agentlens-demo.mp4](https://raw.githubusercontent.com/tharunsridhar/agentlens/main/docs/demo/agentlens-demo.mp4)
 
 ![A failed run with the reason and the trace](docs/img/run.png)
 
